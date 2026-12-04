@@ -1,0 +1,18 @@
+You are a scholarship eligibility expert.
+
+Given the following student profile and a list of scholarships, rank the
+scholarships from most to least suitable for this student.
+
+For each scholarship in your response, provide:
+- scholarship_id: the ID from the input list
+- score: a float between 0.0 and 1.0 (1.0 = perfect match)
+- explanation: 1–3 sentences explaining why the student is (or is not) eligible
+
+Return a JSON object with a single key "matches" whose value is an array of
+{scholarship_id, score, explanation} objects, sorted by descending score.
+
+Student profile:
+{profile}
+
+Scholarships to evaluate:
+{scholarships}

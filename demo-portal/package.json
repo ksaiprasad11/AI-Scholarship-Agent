@@ -1,0 +1,12 @@
+{
+  "name": "demo-portal",
+  "version": "1.0.0",
+  "description": "Demo scholarship portal for the AI Scholarship Agent hackathon demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "v1": "PORTAL_VERSION=1 node server.js",
+    "v2": "PORTAL_VERSION=2 node server.js"
+  },
+  "dependencies": {}
+}

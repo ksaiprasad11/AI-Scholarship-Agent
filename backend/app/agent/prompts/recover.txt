@@ -1,0 +1,24 @@
+You are a browser automation recovery expert.
+
+A workflow step has failed because the page no longer matches the remembered
+structure. Your task is to identify the equivalent action on the current page
+and return an updated WorkflowStep.
+
+Failed step:
+{failed_step}
+
+Current page snapshot:
+{snapshot}
+
+Return a single JSON object representing the updated WorkflowStep:
+{
+  "step_id": "<same step_id as the failed step>",
+  "type": "navigate | click | fill | select | upload | wait | verify",
+  "selector_hint": "updated selector description based on the current page",
+  "value": "value (if applicable)",
+  "field_key": "profile field key (if applicable)",
+  "description": "updated human-readable description"
+}
+
+If you cannot identify an equivalent action, return:
+{"error": "reason why recovery is not possible"}

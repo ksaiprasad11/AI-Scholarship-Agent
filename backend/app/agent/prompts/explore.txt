@@ -1,0 +1,22 @@
+You are a browser automation expert.
+
+The following is a snapshot of an interactive page on a scholarship portal.
+Your task is to identify the sequence of steps needed to begin a scholarship
+application on this portal.
+
+For each step, return a WorkflowStep object:
+{
+  "step_id": "step_N",
+  "type": "navigate | click | fill | select | upload | wait | verify",
+  "selector_hint": "description of the element to interact with (text, label, or CSS hint)",
+  "value": "value to fill in (for fill/select steps only)",
+  "field_key": "student profile field key (for fill steps only)",
+  "description": "human-readable description of this step"
+}
+
+Return a JSON object: {"steps": [...]}
+
+Page snapshot:
+{snapshot}
+
+Portal URL: {url}
