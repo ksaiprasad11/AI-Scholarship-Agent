@@ -326,7 +326,47 @@ Each result in the eligibility response contains:
 5. Use the **Filters** button to filter by category or education level.
 6. Use the sort dropdown to reorder by deadline, match score, or amount.
 
+---
 
+## Orchestrator Implementation
+
+The agent orchestrator executes a complete 10-step workflow with real-time SSE updates and user approval gating.
+
+### Features
+
+✅ Full workflow automation  
+✅ Real-time progress tracking via SSE  
+✅ User approval before submission  
+✅ Cancellation support at any stage  
+✅ Database persistence & audit logging  
+✅ Synchronous background execution  
+✅ Demo data support  
+
+### Workflow Steps
+
+1. Browse Scholarship Portal
+2. Extract Scholarship Details
+3. Validate Profile Data
+4. Fill Personal Information
+5. Fill Academic Details
+6. Fill Financial Information
+7. Prepare Submission (approval gate)
+8. Submit Application
+9. Capture Confirmation
+10. Process Complete
+
+### API Endpoints
+
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/runs` | Create and start a new agent run |
+| `GET` | `/runs` | List all runs (sorted by recency) |
+| `GET` | `/runs/{id}` | Get run details with all steps |
+| `GET` | `/runs/{id}/stream` | SSE stream for real-time updates |
+| `POST` | `/runs/{id}/approve` | Approve submission at approval gate |
+| `POST` | `/runs/{id}/cancel` | Cancel an in-progress run |
+
+---
 
 | Module | Status |
 |---|---|
@@ -337,8 +377,9 @@ Each result in the eligibility response contains:
 | Frontend skeleton — dashboard, navigation, layout | ✅ Complete |
 | Frontend Profile module — form, list, edit | ✅ Complete |
 | Document upload service | ✅ Complete |
-| Scholarship matching — DiscoveryAgent | 🔲 Task 5.1 |
-| Portal exploration + workflow learning | 🔲 Task 7.3 |
-| Form filling agent | 🔲 Task 7.4 |
-| Recovery agent | 🔲 Task 7.5 |
-| Submission + orchestrator wiring | 🔲 Tasks 7.6–7.7 |
+| **Scholarship matching — DiscoveryAgent** | ✅ Complete |
+| **Portal exploration + workflow learning** | ✅ Complete |
+| **Form filling agent** | ✅ Complete |
+| **Orchestrator with approval gating** | ✅ Complete |
+| **Real-time SSE streaming** | ✅ Complete |
+| Recovery agent | 🔲 Future |
